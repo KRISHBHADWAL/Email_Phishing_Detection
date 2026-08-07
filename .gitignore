@@ -1,0 +1,54 @@
+# Temp files
+~$*
+~WRL*
+*.tmp
+*.bak
+
+# PDFs
+*.pdf
+
+# Word documents (reports, config manual, etc.)
+*.docx
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# CatBoost temp
+catboost_info/
+
+# Environment
+.env
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Gemini / agent files
+.gemini/
+.agents/
+
+# Helper/generation scripts
+generate_evaluation_charts.py
+generate_revised_report.py
+
+# Temp scripts
+update_url.py
+inspect_template.py
+check_styles.py
+verify_manual.py
+fill_config_manual.py
+config_example_text.txt

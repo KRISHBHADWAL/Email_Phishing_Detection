@@ -1,0 +1,4 @@
+Best ML: SGD Classifier (F1=0.9843)
+Best DL: FNN (DL) (F1=0.9820)
+Best Transformer: BERT (Transformer) (F1=0.9880)
+ML avg F1: 0.9737, DL avg F1: 0.9815, Transformer avg F1: 0.9814

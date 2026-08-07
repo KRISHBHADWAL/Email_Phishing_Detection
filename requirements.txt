@@ -1,0 +1,30 @@
+# Core
+numpy
+pandas
+
+# Visualization
+matplotlib
+seaborn
+wordcloud
+
+# Machine Learning
+scikit-learn
+xgboost
+lightgbm
+catboost
+joblib
+
+# Deep Learning
+tensorflow
+torch
+torchvision
+torchaudio
+
+# Transformers (NLP)
+transformers
+
+# Statistical Testing
+statsmodels
+
+# Explainability
+lime

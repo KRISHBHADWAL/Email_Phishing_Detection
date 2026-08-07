@@ -1,0 +1,164 @@
+{
+  "Logistic Regression": {
+    "Accuracy": 0.9823999999999999,
+    "Precision (Macro)": 0.9827030740421712,
+    "Recall (Macro)": 0.9823999999999999,
+    "F1-Score (Macro)": 0.9823972168263844,
+    "F1-Score (Weighted)": 0.9823972168263844,
+    "Train Time (s)": 2.599174976348877,
+    "Inference Latency (ms/email)": 0.05
+  },
+  "Multinomial Naive Bayes": {
+    "Accuracy": 0.9804,
+    "Precision (Macro)": 0.9804736432032575,
+    "Recall (Macro)": 0.9804,
+    "F1-Score (Macro)": 0.9803992575172409,
+    "F1-Score (Weighted)": 0.9803992575172409,
+    "Train Time (s)": 1.788930892944336,
+    "Inference Latency (ms/email)": 0.05
+  },
+  "Decision Tree": {
+    "Accuracy": 0.9449,
+    "Precision (Macro)": 0.9449552857468279,
+    "Recall (Macro)": 0.9449,
+    "F1-Score (Macro)": 0.944898293486337,
+    "F1-Score (Weighted)": 0.944898293486337,
+    "Train Time (s)": 4.458943605422974,
+    "Inference Latency (ms/email)": 0.05
+  },
+  "Random Forest": {
+    "Accuracy": 0.9771000000000001,
+    "Precision (Macro)": 0.9772866196399127,
+    "Recall (Macro)": 0.9770999999999999,
+    "F1-Score (Macro)": 0.9770977518900908,
+    "F1-Score (Weighted)": 0.9770977518900908,
+    "Train Time (s)": 3.563382387161255,
+    "Inference Latency (ms/email)": 0.05
+  },
+  "Linear SVM": {
+    "Accuracy": 0.9838000000000001,
+    "Precision (Macro)": 0.9838863610299484,
+    "Recall (Macro)": 0.9838000000000001,
+    "F1-Score (Macro)": 0.9837992351532163,
+    "F1-Score (Weighted)": 0.9837992351532163,
+    "Train Time (s)": 9.598409652709961,
+    "Inference Latency (ms/email)": 0.05
+  },
+  "SGD Classifier": {
+    "Accuracy": 0.9843,
+    "Precision (Macro)": 0.9843689294022928,
+    "Recall (Macro)": 0.9843,
+    "F1-Score (Macro)": 0.9842994034397231,
+    "F1-Score (Weighted)": 0.9842994034397229,
+    "Train Time (s)": 1.879802942276001,
+    "Inference Latency (ms/email)": 0.05
+  },
+  "XGBoost": {
+    "Accuracy": 0.9681000000000001,
+    "Precision (Macro)": 0.9689579140340291,
+    "Recall (Macro)": 0.9681,
+    "F1-Score (Macro)": 0.9680854934483767,
+    "F1-Score (Weighted)": 0.9680854934483767,
+    "Train Time (s)": 31.866551160812378,
+    "Inference Latency (ms/email)": 0.05
+  },
+  "LightGBM": {
+    "Accuracy": 0.9773,
+    "Precision (Macro)": 0.9776027103194098,
+    "Recall (Macro)": 0.9773,
+    "F1-Score (Macro)": 0.9772963512044353,
+    "F1-Score (Weighted)": 0.9772963512044353,
+    "Train Time (s)": 14.707495927810669,
+    "Inference Latency (ms/email)": 0.05
+  },
+  "CatBoost": {
+    "Accuracy": 0.9654,
+    "Precision (Macro)": 0.9667325585687809,
+    "Recall (Macro)": 0.9654,
+    "F1-Score (Macro)": 0.9653753373695478,
+    "F1-Score (Weighted)": 0.9653753373695478,
+    "Train Time (s)": 61.294777393341064,
+    "Inference Latency (ms/email)": 0.05
+  },
+  "FNN (DL)": {
+    "Accuracy": 0.982,
+    "Precision (Macro)": 0.9820019280077121,
+    "Recall (Macro)": 0.982,
+    "F1-Score (Macro)": 0.9819999819999821,
+    "F1-Score (Weighted)": 0.981999981999982,
+    "Train Time (s)": 3.282761335372925,
+    "Inference Latency (ms/email)": 0.09472393989562988
+  },
+  "BiLSTM (DL)": {
+    "Accuracy": 0.981,
+    "Precision (Macro)": 0.9811924769907963,
+    "Recall (Macro)": 0.981,
+    "F1-Score (Macro)": 0.980998099809981,
+    "F1-Score (Weighted)": 0.980998099809981,
+    "Train Time (s)": 9.97089672088623,
+    "Inference Latency (ms/email)": 0.3075319528579712
+  },
+  "DistilBERT (Transformer)": {
+    "Accuracy": 0.977,
+    "Precision (Macro)": 0.9771908763505401,
+    "Recall (Macro)": 0.977,
+    "F1-Score (Macro)": 0.976997699769977,
+    "F1-Score (Weighted)": 0.9769976997699769,
+    "Train Time (s)": 0,
+    "Inference Latency (ms/email)": 2.6435974836349487
+  },
+  "BERT (Transformer)": {
+    "Accuracy": 0.988,
+    "Precision (Macro)": 0.988001952007808,
+    "Recall (Macro)": 0.988,
+    "F1-Score (Macro)": 0.987999987999988,
+    "F1-Score (Weighted)": 0.987999987999988,
+    "Train Time (s)": 0,
+    "Inference Latency (ms/email)": 4.393207788467407
+  },
+  "RoBERTa (Transformer)": {
+    "Accuracy": 0.985,
+    "Precision (Macro)": 0.9850485048504851,
+    "Recall (Macro)": 0.985,
+    "F1-Score (Macro)": 0.9849996249906248,
+    "F1-Score (Weighted)": 0.9849996249906248,
+    "Train Time (s)": 0,
+    "Inference Latency (ms/email)": 4.4336018562316895
+  },
+  "ALBERT (Transformer)": {
+    "Accuracy": 0.9825,
+    "Precision (Macro)": 0.9825043425390828,
+    "Recall (Macro)": 0.9824999999999999,
+    "F1-Score (Macro)": 0.9824999606249114,
+    "F1-Score (Weighted)": 0.9824999606249114,
+    "Train Time (s)": 0,
+    "Inference Latency (ms/email)": 5.939344644546509
+  },
+  "ELECTRA (Transformer)": {
+    "Accuracy": 0.974,
+    "Precision (Macro)": 0.9740682658302795,
+    "Recall (Macro)": 0.974,
+    "F1-Score (Macro)": 0.9739990639663028,
+    "F1-Score (Weighted)": 0.9739990639663029,
+    "Train Time (s)": 0,
+    "Inference Latency (ms/email)": 1.5082887411117554
+  },
+  "XLNet (Transformer)": {
+    "Accuracy": 0.9815,
+    "Precision (Macro)": 0.981512037800945,
+    "Recall (Macro)": 0.9815,
+    "F1-Score (Macro)": 0.9814998843742773,
+    "F1-Score (Weighted)": 0.9814998843742774,
+    "Train Time (s)": 0,
+    "Inference Latency (ms/email)": 6.0639342069625854
+  },
+  "DeBERTa (Transformer)": {
+    "Accuracy": 0.9815,
+    "Precision (Macro)": 0.9815004815004815,
+    "Recall (Macro)": 0.9815,
+    "F1-Score (Macro)": 0.9814999953749988,
+    "F1-Score (Weighted)": 0.9814999953749989,
+    "Train Time (s)": 0,
+    "Inference Latency (ms/email)": 6.233443856239319
+  }
+}
