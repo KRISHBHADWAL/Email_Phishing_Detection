@@ -1,241 +1,200 @@
-# 🛡️ Phishing Email Detection using ML, Deep Learning & Transformers
+# Phishing Email Detection: Benchmarking ML, Deep Learning & Transformers
 
-A comprehensive benchmarking pipeline that compares **18 models** across three paradigms — Classical Machine Learning, Deep Learning, and Transformer-based architectures — for email phishing detection.
+An end-to-end research pipeline for classifying email messages as **legitimate (ham)** or **phishing**. The project compares classical machine-learning models, neural-network baselines, and transformer language models under a shared evaluation workflow.
 
----
+The central research question is practical as well as technical:
 
-## 📋 Table of Contents
+> Do transformer models provide a meaningful detection improvement over classical machine learning, and does that improvement justify their additional computational cost?
 
-- [Overview](#overview)
-- [Architecture](#architecture)
-- [Models](#models)
-- [Dataset](#dataset)
-- [Project Structure](#project-structure)
-- [Setup & Installation](#setup--installation)
-- [How to Run](#how-to-run)
-- [Configuration](#configuration)
-- [Output & Results](#output--results)
-- [Research Papers](#research-papers)
-- [Author](#author)
+[View the repository](https://github.com/KRISHBHADWAL/Email_Phishing_Detection)
 
 ---
 
-## Overview
+## Project at a glance
 
-Phishing emails remain one of the most prevalent cyber threats. This project provides a rigorous, end-to-end pipeline to benchmark **18 classification models** on a balanced dataset of legitimate (ham) and phishing emails. The pipeline includes:
+| Area | Implementation |
+|---|---|
+| Task | Binary email classification: ham vs. phishing |
+| Data sources | Enron email corpus and Nazario phishing corpus |
+| Experimental sample | Balanced sample of 10,000 emails (5,000 per class), as configured in the pipeline |
+| Classical ML | 9 algorithms using TF-IDF features |
+| Deep learning | Feed-forward neural network (FNN) and bidirectional LSTM (BiLSTM) |
+| Transformers | DistilBERT, BERT, RoBERTa, ALBERT, ELECTRA, XLNet and DeBERTa |
+| Evaluation | Accuracy, macro precision, macro recall, macro F1 and inference latency |
+| Further analysis | McNemar's test, character-level perturbation tests and LIME explanations |
+| Main entry points | `run_full_pipeline.py` and `phishing_model_validation_v2.ipynb` |
 
-- **Data preprocessing** with balanced sampling from two public datasets
-- **Exploratory Data Analysis** with word clouds and distribution plots
-- **9 Classical ML models** using TF-IDF features
-- **2 Deep Learning baselines** (FNN and BiLSTM)
-- **7 Transformer architectures** with hyperparameter grid search, early stopping, and mixed-precision training
-- **Statistical significance testing** (McNemar's test)
-- **Adversarial robustness evaluation** (character-level perturbations)
-- **LIME explainability** for model interpretability
-- **Comprehensive final verdict** with paradigm-level analysis
+*The figures above describe the intended/configured experiment. Actual scores and runtime depend on the environment and should be taken from a completed run's output files.*
 
----
+## What the pipeline does
 
-## Architecture
+The full workflow is organised into five stages:
 
-The pipeline is organized into **5 phases**:
+1. **Data preparation** – loads the Enron and Nazario datasets, combines email subject/body text, removes unsuitable records, creates a balanced sample and performs a stratified train/test split.
+2. **Exploratory analysis** – examines class distribution and message length, and generates word-cloud visualisations for the two classes.
+3. **Classical machine learning** – vectorises text with TF-IDF (including unigrams and bigrams) and trains nine traditional classifiers.
+4. **Deep learning and transformers** – trains FNN and BiLSTM baselines, then fine-tunes seven pretrained transformer architectures using the configured hyperparameter search and early-stopping strategy.
+5. **Evaluation and interpretation** – compares model metrics and inference latency, performs statistical and perturbation-based analysis, generates LIME explanations, and writes a final summary.
 
-```
-Phase 1 ──→ Data Loading & Preprocessing (Enron + Nazario → Balanced 10k samples)
-Phase 1.5 ─→ Exploratory Data Analysis (Class balance, word clouds, distributions)
-Phase 2 ──→ Classical ML (9 models × TF-IDF features)
-Phase 3 ──→ Deep Learning (FNN on TF-IDF + BiLSTM on sequences)
-Phase 4 ──→ Transformers (7 models × 6 hyperparameter configs × 20 epochs)
-Phase 5 ──→ Analysis & Verdict (comparison charts, statistical tests, LIME, adversarial)
-```
+## Models compared
 
----
+### Classical machine learning
 
-## Models
+All classical models use TF-IDF text features.
 
-### Classical Machine Learning (9 models)
-| # | Model | Feature Extraction |
-|---|-------|--------------------|
-| 1 | Logistic Regression | TF-IDF |
-| 2 | Multinomial Naive Bayes | TF-IDF |
-| 3 | Linear SVM | TF-IDF |
-| 4 | Decision Tree | TF-IDF |
-| 5 | Random Forest | TF-IDF |
-| 6 | SGD Classifier | TF-IDF |
-| 7 | XGBoost | TF-IDF |
-| 8 | LightGBM | TF-IDF |
-| 9 | CatBoost | TF-IDF |
+| Model | Family |
+|---|---|
+| Logistic Regression | Linear classifier |
+| Multinomial Naive Bayes | Probabilistic |
+| Linear Support Vector Machine | Linear classifier |
+| Decision Tree | Tree-based |
+| Random Forest | Ensemble |
+| SGD Classifier | Linear / stochastic optimisation |
+| XGBoost | Gradient boosting |
+| LightGBM | Gradient boosting |
+| CatBoost | Gradient boosting |
 
-### Deep Learning (2 models)
-| # | Model | Input |
-|---|-------|-------|
-| 1 | Feed-Forward Neural Network (FNN) | TF-IDF dense vectors |
-| 2 | Bidirectional LSTM (BiLSTM) | Keras text sequences |
+### Deep learning
 
-### Transformers (7 models)
-| # | Model | HuggingFace Identifier |
-|---|-------|------------------------|
-| 1 | DistilBERT | `distilbert-base-uncased` |
-| 2 | BERT | `bert-base-uncased` |
-| 3 | RoBERTa | `roberta-base` |
-| 4 | ALBERT | `albert-base-v2` |
-| 5 | ELECTRA | `google/electra-small-discriminator` |
-| 6 | XLNet | `xlnet-base-cased` |
-| 7 | DeBERTa | `microsoft/deberta-v3-small` |
+| Model | Input representation |
+|---|---|
+| Feed-Forward Neural Network (FNN) | TF-IDF feature vectors |
+| Bidirectional LSTM (BiLSTM) | Tokenised email text |
 
-Each transformer is trained with a **hyperparameter grid search** (3 learning rates × 2 batch sizes = 6 configs per model) and up to **20 epochs** with early stopping (patience=3).
+### Transformer architectures
 
----
+| Model | Hugging Face checkpoint |
+|---|---|
+| DistilBERT | `distilbert-base-uncased` |
+| BERT | `bert-base-uncased` |
+| RoBERTa | `roberta-base` |
+| ALBERT | `albert-base-v2` |
+| ELECTRA | `google/electra-small-discriminator` |
+| XLNet | `xlnet-base-cased` |
+| DeBERTa | `microsoft/deberta-v3-small` |
+
+The current pipeline configures a search over three learning rates and two batch sizes for each transformer, with a maximum of 20 epochs and early stopping. See the script/notebook for the exact settings used by a run.
 
 ## Dataset
 
-The pipeline uses two publicly available email datasets:
+The experiment uses two email corpora:
 
-| Dataset | Description | Source |
-|---------|-------------|--------|
-| **Enron** | Legitimate corporate emails from the Enron corpus | [Mendeley Data (ID: 8339691)](https://data.mendeley.com/) |
-| **Nazario** | Known phishing emails collected by Jose Nazario | [Mendeley Data (ID: 8339691)](https://data.mendeley.com/) |
+- **Enron** – a corpus of legitimate business email.
+- **Nazario** – a collection of phishing email.
 
-- **Combined**: ~36,000+ emails
-- **Balanced sample**: 5,000 ham + 5,000 phishing = **10,000 emails**
-- **Split**: 80% train / 20% test (stratified)
+The pipeline combines the sources and samples a balanced working dataset of 5,000 legitimate and 5,000 phishing messages. It uses a stratified 80/20 train/test split so both classes are represented in each partition.
 
-The CSV files are stored via **Git LFS** due to their size.
+The repository includes a `Data_set/` directory. Check the dataset directory and Git LFS configuration before running the project; large dataset files may be stored using Git LFS. The original source attribution and dataset-specific terms should be retained when redistributing the data.
 
----
+## Repository structure
 
-## Project Structure
-
-```
-Email_Phishing/
-│
-├── README.md                              # This file
-├── run_full_pipeline.py                   # Standalone Python pipeline script
-├── phishing_model_validation.ipynb        # Jupyter notebook (V1)
-├── phishing_model_validation_v2.ipynb     # Jupyter notebook (V2 — enhanced)
-├── requirements.txt                       # Pip dependencies
-├── environment.yml                        # Conda environment (email-phishing)
-├── .gitignore                             # Git exclusion rules
-├── .gitattributes                         # Git LFS tracking rules
-│
-├── Data_set/
-│   └── datasets/
-│       └── 8339691/
-│           ├── Enron.csv                  # Legitimate emails (~45 MB, LFS)
-│           └── Nazario.csv               # Phishing emails (~8 MB, LFS)
-│
-└── Research_papers/                       # Referenced academic papers
-    ├── 1242572.1242660.pdf
-    ├── 1907.11692v1.pdf                   # RoBERTa
-    ├── 2024_IC3Report.pdf                 # FBI IC3 Report
-    ├── 2511.12085v2.pdf
-    ├── 2939672.2939778.pdf
-    ├── 978-3-540-30115-8_22.pdf
-    ├── N19-1423.pdf                       # BERT for NLP
-    ├── NIPS-2017-a-unified-approach-to-interpreting-model-predictions-Paper.pdf  # SHAP
-    ├── NIPS-2017-attention-is-all-you-need-Paper.pdf  # Attention / Transformers
-    ├── applsci-15-03396-v2.pdf
-    └── electronics-13-04877-with-cover.pdf
+```text
+Email_Phishing_Detection/
+├── Data_set/                         # Email datasets
+├── Research_papers/                  # Background and related research
+├── models/                            # Generated model artefacts (runtime)
+├── output/                            # Generated metrics, verdict and plots
+├── Readme.md                          # Project documentation
+├── PROJECT_BREAKDOWN.md               # Detailed implementation walkthrough
+├── environment.yml                    # Conda environment definition
+├── requirements.txt                   # Python dependencies
+├── run_full_pipeline.py               # Standalone pipeline
+└── phishing_model_validation_v2.ipynb # Interactive validation notebook
 ```
 
-> **Note:** Generated directories (`models/`, `output/`, `catboost_info/`) are created at runtime and excluded from version control.
+The `models/` and `output/` directories are generated by the pipeline and may not exist until a run has completed. The repository also contains a detailed [project breakdown](PROJECT_BREAKDOWN.md).
 
----
+## Getting started
 
-## Setup & Installation
-
-### Option 1: Conda (Recommended)
+### 1. Clone the repository
 
 ```bash
-# Clone the repository
 git clone https://github.com/KRISHBHADWAL/Email_Phishing_Detection.git
-cd Email_phising
+cd Email_Phishing_Detection
+```
 
-# Create the conda environment
+### 2. Get the dataset files
+
+If the dataset files are tracked with Git LFS, install Git LFS and pull the tracked objects:
+
+```bash
+git lfs install
+git lfs pull
+```
+
+Make sure the expected CSV files are present in the dataset directory before starting the pipeline.
+
+### 3. Install dependencies
+
+**Option A – Conda (recommended)**
+
+```bash
 conda env create -f environment.yml
-
-# Activate it
 conda activate email-phishing
 ```
 
-### Option 2: Pip
+**Option B – pip**
 
 ```bash
-# Clone the repository
-git clone https://github.com/KRISHBHADWAL/Email_Phishing_Detection.git
-cd Email_phising
+python -m venv .venv
 
-# Install dependencies
+# Linux / macOS
+source .venv/bin/activate
+
+# Windows PowerShell
+# .venv\Scripts\Activate.ps1
+
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-> **GPU Support:** For CUDA-accelerated training, ensure you have the appropriate PyTorch version for your GPU. Visit [pytorch.org](https://pytorch.org/get-started/locally/) for installation commands specific to your CUDA version.
+Use a Python version compatible with the packages pinned in `environment.yml` / `requirements.txt`. For GPU training, install a PyTorch build compatible with your CUDA setup by following the [official PyTorch installation guide](https://pytorch.org/get-started/locally/).
 
----
+## Run the project
 
-## How to Run
-
-### Jupyter Notebook (Interactive)
-
-```bash
-jupyter notebook phishing_model_validation_v2.ipynb
-# Then: Kernel → Restart & Run All
-```
-
-### Python Script (Headless)
+### Run the complete pipeline
 
 ```bash
 python run_full_pipeline.py
 ```
 
-**Estimated Runtime:**
-- 🚀 **GPU (RTX 2060):** ~3–6 hours
-- 🐢 **CPU only:** ~12–24+ hours (transformer training will be very slow)
+### Use the notebook
 
----
-
-## Configuration
-
-Key hyperparameters can be adjusted in the script/notebook header:
-
-```python
-# Transformer training
-MAX_EPOCHS = 20              # Maximum epochs per config
-EARLY_STOP_PATIENCE = 3      # Stop if val F1 doesn't improve for N epochs
-LEARNING_RATES = [2e-5, 3e-5, 5e-5]
-BATCH_SIZES = [16, 32]
-MAX_SEQ_LEN = 128            # Token sequence length
-WEIGHT_DECAY = 0.01
-WARMUP_RATIO = 0.1
-
-# Data sizes for transformer training
-TRANSFORMER_TRAIN_SIZE = 2000
-TRANSFORMER_VAL_SIZE = 500
+```bash
+jupyter lab phishing_model_validation_v2.ipynb
 ```
 
----
+Run the notebook cells in order. The standalone script is the convenient entry point for a full run; the notebook is useful for inspecting and experimenting with individual stages.
 
-## Output & Results
+**Compute note:** Training seven transformer architectures across multiple configurations is computationally intensive. A CUDA-capable GPU is strongly recommended. Actual runtime varies with GPU/CPU, memory, dataset I/O and configuration; no fixed runtime is guaranteed.
 
-After a full pipeline run, the following directories and files are generated:
+## Evaluation approach
 
-```
+The pipeline records several complementary metrics:
+
+- **Accuracy** – overall proportion of correctly classified emails.
+- **Macro precision, recall and F1** – class-balanced metrics that treat ham and phishing equally.
+- **Inference latency** – measured prediction time, useful for comparing practical deployment trade-offs.
+- **McNemar's test** – compares paired classification outcomes for selected models.
+- **Character-level perturbations** – probes how selected models respond to typo-like and character-substitution changes.
+- **LIME** – provides local feature explanations for selected predictions.
+
+These analyses are intended to support model comparison, not to establish production-grade phishing protection. Results should be interpreted alongside the dataset composition, possible source bias, test methodology and the limitations of synthetic perturbations.
+
+## Outputs
+
+After a successful full run, the pipeline writes artefacts under `models/` and `output/`. The documented outputs include:
+
+```text
 models/
-├── ml/                         # 9 ML models + TF-IDF vectorizer (.joblib)
-├── dl/                         # FNN + BiLSTM models (.h5)
-└── transformers/               # 7 transformer models + tokenizers
-    ├── distilbert/
-    ├── bert/
-    ├── roberta/
-    ├── albert/
-    ├── electra/
-    ├── xlnet/
-    └── deberta/
+├── ml/               # Classical ML models and TF-IDF vectoriser
+├── dl/               # FNN and BiLSTM artefacts
+└── transformers/     # Fine-tuned transformer models/tokenisers
 
 output/
-├── full_comparison_table.csv   # All 18 models with metrics
-├── final_verdict.txt           # Comprehensive analysis & recommendations
-├── all_results.json            # Raw results in JSON format
+├── full_comparison_table.csv
+├── final_verdict.txt
+├── all_results.json
 └── plots/
     ├── eda_class_balance_wordcount.png
     ├── eda_wordclouds.png
@@ -246,23 +205,37 @@ output/
     └── radar_chart_paradigm.png
 ```
 
+The exact files produced can vary by execution path and successful completion of each stage. Use `full_comparison_table.csv` and `all_results.json` as the primary machine-readable results, and `final_verdict.txt` for the generated textual summary.
+
+## Research material
+
+The `Research_papers/` directory contains papers and supporting material related to phishing detection, language models and interpretability. It includes references such as:
+
+- *Attention Is All You Need* – transformer architecture.
+- *BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding*.
+- *RoBERTa: A Robustly Optimized BERT Pretraining Approach*.
+- *A Unified Approach to Interpreting Model Predictions* – LIME/SHAP-related interpretability background.
+- FBI Internet Crime Complaint Center (IC3) reporting and additional phishing/NLP research.
+
+Refer to the individual papers for complete bibliographic details and use the original publishers' versions when citing them in academic work.
+
+## Limitations and responsible use
+
+- The dataset is a curated sample and may not represent the distribution or diversity of email encountered in a live organisation.
+- Dataset provenance, collection period, duplicates, and source-specific vocabulary can influence measured performance.
+- A balanced test set is useful for model comparison but does not directly represent real-world phishing prevalence.
+- Character-level perturbations are only a limited proxy for adaptive attacker behaviour.
+- Model scores do not guarantee detection of new, targeted or sophisticated phishing campaigns.
+
+This project is intended for academic experimentation and research. Do not use its predictions as the sole basis for security decisions or as a replacement for layered email security controls and human review.
+
+## Author
+
+**Krish Bhadwal**
+
+- GitHub: [@KRISHBHADWAL](https://github.com/KRISHBHADWAL)
+- Project: [Email Phishing Detection](https://github.com/KRISHBHADWAL/Email_Phishing_Detection)
+
 ---
 
-## Research Papers
-
-The `Research_papers/` folder contains key academic references used in this project:
-
-| Paper | Topic |
-|-------|-------|
-| Attention Is All You Need (NIPS 2017) | Transformer architecture |
-| BERT: Pre-training of Deep Bidirectional Transformers (N19-1423) | BERT model |
-| RoBERTa (1907.11692) | Robustly optimized BERT |
-| A Unified Approach to Interpreting Model Predictions (NIPS 2017) | SHAP explainability |
-| FBI IC3 Report 2024 | Phishing threat landscape |
-| Additional papers on phishing detection and NLP methods | Various |
-
----
-
-## License
-
-This project is for academic and research purposes.
+If you use or build on this work, please cite the original datasets and research papers appropriately.
